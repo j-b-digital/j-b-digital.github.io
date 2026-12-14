@@ -6,12 +6,12 @@
   <title>How to Build a Website — JB Digital Blog</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    
-    body { 
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-      line-height: 1.7; 
-      color: #ffffff; 
-      background: #000000; 
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.7;
+      color: #ffffff;
+      background: #000000;
     }
     .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
 
@@ -33,10 +33,10 @@
     .post-content h3 { font-size: 1.2rem; color: #00ff41; margin: 1.5rem 0 0.5rem 0; }
     .post-content p { color: #cccccc; margin-bottom: 1rem; }
     .post-content ul { list-style: none; padding-left: 0; margin-bottom: 1.5rem; }
-    .post-content ul li { 
-      padding: 0.4rem 0 0.4rem 1.5rem; 
-      position: relative; 
-      color: #cccccc; 
+    .post-content ul li {
+      padding: 0.4rem 0 0.4rem 1.5rem;
+      position: relative;
+      color: #cccccc;
       border-bottom: 1px solid #111111;
     }
     .post-content ul li:before {
@@ -71,19 +71,7 @@
 </head>
 <body>
 
-  <nav>
-    <div class="container nav-container">
-      <a href="index.html"><img src="logo.png" alt="JB Digital" class="nav-logo" /></a>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#about">About</a></li>
-        <li><a href="index.html#pricing">Pricing</a></li>
-        <li><a href="index.html#build">How I Build</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
+  <div id="site-nav"></div>
 
   <div class="container">
 
@@ -194,6 +182,14 @@
     </footer>
 
   </div>
+
+  <script>
+    fetch('nav.html')
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById('site-nav').innerHTML = html;
+      });
+  </script>
 
 </body>
 </html>

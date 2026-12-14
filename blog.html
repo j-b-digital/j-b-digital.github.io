@@ -6,12 +6,12 @@
   <title>JB Digital Blog</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    
-    body { 
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-      line-height: 1.7; 
-      color: #ffffff; 
-      background: #000000; 
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.7;
+      color: #ffffff;
+      background: #000000;
     }
     .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
 
@@ -64,19 +64,7 @@
 </head>
 <body>
 
-  <nav>
-    <div class="container nav-container">
-      <a href="index.html"><img src="logo.png" alt="JB Digital" class="nav-logo" /></a>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#about">About</a></li>
-        <li><a href="index.html#pricing">Pricing</a></li>
-        <li><a href="index.html#build">How I Build</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
+  <div id="site-nav"></div>
 
   <div class="container">
 
@@ -86,8 +74,8 @@
     </div>
 
     <div class="post-list">
-	
-	  <div class="post-card">
+
+      <div class="post-card">
         <h2><a href="blog-thermal-paste.html">The Time I Killed a Laptop Changing Thermal Paste</a></h2>
         <p class="post-meta">By Justin Hatch</p>
         <p>A small mistake with big consequences — how I narrowed it down, what I'd do differently, and why it's still worth opening your laptop.</p>
@@ -125,6 +113,14 @@
     </footer>
 
   </div>
+
+  <script>
+    fetch('nav.html')
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById('site-nav').innerHTML = html;
+      });
+  </script>
 
 </body>
 </html>

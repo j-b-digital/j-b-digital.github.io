@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Other Side of JB Digital</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #ffffff; background: #000000; }
+    .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+    nav { background: #000000; padding: 1rem 0; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #00ff41; }
+    .nav-container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .nav-logo { height: 50px; width: auto; }
+    .nav-links { list-style: none; display: flex; gap: 1.5rem; }
+    .nav-links a { color: #00ff41; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+    .nav-links a:hover { color: #ffffff; }
+
+    .page-header { padding: 3rem 0 2rem 0; text-align: center; }
+    .page-header h1 { font-size: 2.5rem; color: #00ff41; margin-bottom: 0.5rem; }
+    .page-header p { color: #999999; max-width: 600px; margin: 0 auto; }
+
+    .post-list { padding: 1rem 0; }
+    .post-card { background: #0a0a0a; border: 1px solid #1a1a1a; border-left: 3px solid #00ff41; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; transition: border-color 0.3s, transform 0.3s; }
+    .post-card:hover { border-color: #00ff41; transform: translateX(4px); }
+    .post-card h2 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .post-card h2 a { color: #00ff41; text-decoration: none; }
+    .post-card h2 a:hover { color: #ffffff; }
+    .post-card .post-meta { color: #666666; font-size: 0.85rem; margin-bottom: 0.8rem; }
+    .post-card p { color: #cccccc; margin-bottom: 1rem; }
+    .post-card .read-more { color: #00ff41; text-decoration: none; font-weight: bold; font-size: 0.9rem; }
+    .post-card .read-more:hover { color: #ffffff; }
+
+    #contact { background: #000000; border: 1px solid #00ff41; text-align: center; margin-top: 2rem; border-radius: 8px; }
+    #contact a { color: #00ff41; text-decoration: none; font-weight: bold; }
+    #contact a:hover { text-decoration: underline; color: #ffffff; }
+
+    footer { text-align: center; padding: 1.5rem 0; color: #666666; font-size: 0.9rem; }
+
+    @media (max-width: 600px) {
+      .nav-container { flex-direction: column; gap: 0.5rem; }
+      .nav-links { flex-wrap: wrap; justify-content: center; }
+      .page-header h1 { font-size: 1.8rem; }
+      .post-card h2 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-nav"></div>
+
+  <div class="container">
+
+    <div class="page-header">
+      <h1>The Other Side of JB Digital</h1>
+      <p>This isn't about my business. It's about the stuff nobody talks about — the things I've been through or seen, and the pattern behind them. Read it before you download, pay for, or invest in anything.</p>
+    </div>
+
+    <div class="post-list">
+
+      <div class="post-card">
+        <h2><a href="other-side-unseen-costs.html">Unseen Costs: The Price You Pay That Nobody Talks About</a></h2>
+        <p class="post-meta">By Justin Hatch</p>
+        <p>Animal cruelty the law doesn't stop. Ark7, Amazon, Puter.js, for-profit schools — the same pattern every time. What to check before you pay, and why turning your head is exactly why it keeps happening.</p>
+        <a href="other-side-unseen-costs.html" class="read-more">Read Post →</a>
+      </div>
+
+    </div>
+
+    <section id="contact">
+      <div class="container">
+        <h2 style="color:#00ff41;">Let's Build Something Great</h2>
+        <p>Have an idea — or even just a rough sketch? I'd love to hear it.</p>
+        <p><strong>Email:</strong> <a href="mailto:justinhatch@jbdigital.dev">justinhatch@jbdigital.dev</a></p>
+        <p><strong>Website:</strong> <a href="https://jbdigital.dev" target="_blank">jbdigital.dev</a></p>
+        <p>— Justin<br />Founder, JB Digital</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 JB Digital. Built with ❤️</p>
+    </footer>
+
+  </div>
+
+  <script>
+    fetch('nav.html')
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById('site-nav').innerHTML = html;
+      });
+  </script>
+
+</body>
+</html>
